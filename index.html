@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muongeta</title>
+<meta name="description" content="Els articles nous de l’arXiv, per temes">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body>
+<svg hidden><symbol id="mongeta" viewBox="0 0 26 22"><path d="M14.3 12.3C13.2 13.5 16.1 16.8 13.0 19.9 9.8 23.3 5.4 20.6 3.7 17.5 1.2 13.2 3.3 8.6 6.8 5.0 10.3 1.4 14.8 -0.9 19.2 1.4 22.3 3.1 25.2 7.3 22.0 10.7 18.9 13.9 15.5 11.1 14.3 12.3Z" fill="currentColor"/></symbol></svg>
+<header>
+  <h1><img src="icona.svg" alt="" width="44" height="44">Muongeta</h1>
+  <button type="button" data-vista="desats">Desats <span id="quants-desats"></span></button>
+</header>
+<main>
+  <div id="avisos"></div>
+  <nav aria-label="Dies">
+    <div id="dies"></div>
+    <button type="button" data-vista="setmana">Setmana</button>
+  </nav>
+  <h2 id="titol" class="amagat"></h2>
+  <details id="filtre">
+    <summary><span id="triats"></span><span id="compte" aria-live="polite"></span></summary>
+    <div id="temes" role="group" aria-label="Temes"></div>
+    <button type="button" id="afegeix">Afegeix un tema</button>
+    <form id="segueix">
+      <label for="autor">Autors que segueixes</label>
+      <div><input id="autor" name="autor" placeholder="Nom i cognom" autocomplete="off" required><button>Segueix</button></div>
+      <ul id="autors"></ul>
+    </form>
+    <div id="avis" hidden><button type="button" aria-pressed="false">Avisa’m al matí</button><input type="time" aria-label="Hora de l’avís"></div>
+    <button type="button" id="amaga"></button>
+  </details>
+  <div id="llista"></div>
+</main>
+<dialog id="editor" aria-labelledby="editor-titol">
+  <form method="dialog">
+    <h2 id="editor-titol"></h2>
+    <label>Nom <input name="nom" maxlength="60" autocomplete="off" required></label>
+    <label>Paraules clau, en anglès <textarea name="paraules" rows="4" required aria-describedby="com"></textarea></label>
+    <p id="com">Separa-les amb comes. Una barra uneix sinònims (<span lang="en">CMB | cosmic microwave background</span>), i un asterisc val per a tot el que segueixi (<span lang="en">supernova*</span>).</p>
+    <div id="prova" aria-live="polite"></div>
+    <fieldset><legend>On es busca. Si no en tries cap, a tot arreu.</legend><div id="categories"></div></fieldset>
+    <div class="accions">
+      <button value="desa" class="ple">Desa</button>
+      <button type="button" id="comparteix">Comparteix</button>
+      <button type="button" id="esborra">Esborra</button>
+      <button type="button" id="tanca">Cancel·la</button>
+    </div>
+  </form>
+</dialog>
+<footer>
+  <p>Toca la mongeta d’un article per marcar-lo com a llegit. El color és el del tema. El que marques es queda en aquest aparell.</p>
+  <p>Projecte personal, sense relació amb l’arXiv. <span lang="en">Thank you to arXiv for use of its open access interoperability.</span></p>
+</footer>
+<noscript><p>Aquesta pàgina necessita JavaScript per ensenyar els articles.</p></noscript>
+<script src="katex/katex.js"></script>
+<script src="dades.js"></script>
+<script src="seleccio.js"></script>
+<script src="temes.js"></script>
+<script src="bibtex.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

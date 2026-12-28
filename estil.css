@@ -1,0 +1,136 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url("lletra/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+/* Com els logos del root-cellar: fons pla i tinta plana. Mongeta plena, sí; mongeta pàl·lida, no.
+   El verd és de la pàgina (dies i botons), i cada tema té un color per a les seves mongetes. */
+:root {
+  color-scheme: light dark;
+  --fons: light-dark(#ffffff, #0b0b0d);
+  --tinta: light-dark(#0b0b0d, #f1f3ee);
+  --fluix: light-dark(#5a6155, #9ba395);
+  --verd: light-dark(#2f8517, #74d13f);
+  --camp: light-dark(#eef1ea, #1c1f1a);
+  --corba: cubic-bezier(.2, .8, .2, 1);
+  /* Els colors dels temes, triats perquè s'assemblin tan poc com es pugui, en clar i en fosc. */
+  --m0: light-dark(#6a0ba4, #a163da);
+  --m1: light-dark(#a09105, #e5d015);
+  --m2: light-dark(#025e10, #2aa033);
+  --m3: light-dark(#3e8cfd, #b2d0fc);
+  --m4: light-dark(#7b3606, #d2600c);
+  --m5: light-dark(#b70b45, #f86680);
+  --m6: light-dark(#b33fbe, #ee8bf8);
+  --m7: light-dark(#065182, #118cdd);
+  --m8: light-dark(#eb5a04, #febca2);
+  --m9: light-dark(#0a9420, #65d467);
+  --m10: light-dark(#0c87a7, #1dcaf7);
+  --m11: light-dark(#97698b, #d7a6ca);
+  --m12: light-dark(#4a49d7, #8593fd);
+  --m13: light-dark(#ab690e, #ff9e14);
+  --m14: light-dark(#870168, #cb51a4);
+  --m15: light-dark(#613e64, #9d77a0);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+::selection { background: var(--verd); color: var(--fons); }
+body { margin: 0 auto; max-width: 44rem; padding: 32px 20px 48px; background: var(--fons); color: var(--tinta); font: 400 1rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--verd); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3, p, ol { margin: 0; padding: 0; }
+ol { list-style: none; }
+.katex { font-size: 1.06em; }
+.amagat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mongeta { display: block; color: color-mix(in srgb, var(--color, var(--verd)) 24%, var(--fons)); transition: color .15s var(--corba); }
+[aria-pressed="true"] > .mongeta, .tots .mongeta { color: var(--color, var(--verd)); }
+
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { display: flex; align-items: center; gap: 12px; font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+h1 img { display: block; }
+header button { min-height: 44px; font-weight: 500; }
+header [aria-pressed="true"], nav > [aria-pressed="true"] { color: var(--verd); }
+
+nav { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-top: 32px; }
+#dies { display: flex; flex: 1; gap: clamp(4px, 2vw, 20px); }
+#dies button { display: grid; justify-items: center; gap: 4px; color: var(--fluix); white-space: nowrap; }
+#dies .mongeta { width: 44px; height: 37px; }
+#dies [aria-pressed="true"], nav > button { color: var(--tinta); }
+nav > button { min-height: 44px; display: flex; align-items: end; font-weight: 500; }
+
+#filtre { margin-top: 32px; }
+summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; order: 1; flex: none; width: 8px; height: 8px; margin-top: -4px; border: solid var(--verd); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s var(--corba); }
+details[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+#triats { font-size: 1.25rem; line-height: 1.3; }
+#compte { order: 2; margin-left: auto; color: var(--fluix); font-weight: 400; white-space: nowrap; }
+#temes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: 24px; padding: 8px 0; }
+#temes button { display: flex; align-items: center; gap: 12px; min-height: 40px; text-align: left; }
+#temes > div { display: flex; justify-content: space-between; gap: 12px; }
+#temes .mongeta, #autors .mongeta { flex: none; width: 26px; height: 22px; }
+#afegeix, #amaga, #avis > button, #bibtex, .edita, #segueix div > button { min-height: 44px; color: var(--verd); font-weight: 500; }
+#amaga, #afegeix { display: block; }
+#amaga { margin-bottom: 8px; }
+#segueix { margin-top: 12px; }
+#segueix > div { display: flex; gap: 16px; }
+#segueix input { flex: 1; min-width: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+#autors li { display: flex; align-items: center; gap: 12px; }
+#autors .mongeta { color: var(--color); }
+#autors .edita { margin-left: auto; }
+#avis { display: flex; align-items: center; gap: 16px; }
+#avis > button { display: flex; align-items: center; gap: 10px; }
+#avis > button::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--verd); border-radius: 50%; }
+#avis > [aria-pressed="true"]::before { background: var(--verd); }
+input, textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--camp); color: inherit; font: inherit; }
+textarea { display: block; resize: vertical; }
+#avis input { width: auto; }
+::placeholder { color: var(--fluix); opacity: 1; }
+
+dialog { width: min(100% - 24px, 36rem); max-height: calc(100dvh - 24px); padding: 24px 20px; border: 0; border-radius: 20px; background: var(--fons); color: var(--tinta); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog form { display: grid; gap: 16px; }
+dialog h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+dialog label { display: grid; gap: 4px; font-weight: 500; }
+dialog label > * { font-weight: 400; }
+#com { margin-top: -8px; color: var(--fluix); font-size: .9375rem; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+#categories { display: flex; flex-wrap: wrap; gap: 8px; }
+#categories button { min-height: 36px; padding: 0 12px; border-radius: 18px; background: var(--camp); font-size: .9375rem; }
+#categories [aria-pressed="true"] { background: var(--verd); color: var(--fons); }
+#prova { color: var(--fluix); font-size: .9375rem; }
+#prova ul { display: grid; gap: 4px; margin-top: 4px; }
+#prova li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.articles { margin-top: 8px; }
+.article { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 14px; padding: 12px 0; }
+.menja { align-self: start; margin: -9px; padding: 10px 9px; }
+.menja .mongeta { width: 26px; height: 22px; }
+.menja:active .mongeta { transform: scale(.9); }
+.article h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+.article h3 button { text-align: left; overflow-wrap: anywhere; }
+.article h3 button:hover { color: var(--verd); }
+.motius { color: var(--fluix); font-size: .9375rem; }
+.llegit h3 { color: var(--fluix); font-weight: 400; }
+
+.detall { grid-column: 1 / -1; display: grid; gap: 16px; padding: 12px 0 20px; overflow-wrap: anywhere; }
+.detall [lang] { line-height: 1.6; }
+.fitxa { color: var(--fluix); font-size: .9375rem; }
+.accions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.autors button { text-align: left; }
+.autors [aria-pressed="true"] { color: var(--verd); font-weight: 500; }
+.accions a, .accions .ple { padding: 10px 18px; border-radius: 22px; background: var(--verd); color: var(--fons); font-weight: 500; text-decoration: none; }
+.accions button { min-height: 44px; font-weight: 500; }
+.accions button:not(.ple) { color: var(--verd); }
+
+#llista > details { margin-top: 8px; }
+#llista > details > summary { color: var(--verd); }
+.buida { display: grid; justify-items: center; gap: 16px; padding: 48px 0; color: var(--fluix); }
+.buida .mongeta { width: 104px; height: 88px; }
+#avisos p { margin-top: 24px; font-weight: 500; }
+footer { display: grid; gap: 4px; margin-top: 48px; color: var(--fluix); font-size: .875rem; }
+
+@media (min-width: 40rem) {
+  body { padding-top: 56px; }
+  .detall { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
